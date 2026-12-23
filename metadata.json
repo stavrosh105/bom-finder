@@ -1,0 +1,6 @@
+{
+  "name": "QuoteCompare — Supplier Quotation Comparison System",
+  "description": "Local browser-based supplier quotation parser, lowest-price comparator, deterministic alternate MPN finder, and formatted Excel report generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,78 @@
+{
+  "disclaimerText": "Suggested alternates must be verified against datasheets before use.",
+  "manualVerificationText": "Manual verification required: PCN, Annual Capacity, Batch/lot & date-code traceability",
+  "maxAlternatesPerMpn": 5,
+  "excludeLifecycles": ["Obsolete", "EOL"],
+  "flagLifecycles": ["NRND"],
+  "mechanical": {
+    "dimensionToleranceMm": 0.1,
+    "mustMatch": ["package", "pins", "pinPitchMm", "pinShape", "pinSizeMm", "mountingType"],
+    "weights": {
+      "package": 12,
+      "lengthMm": 6,
+      "widthMm": 6,
+      "heightMm": 6,
+      "pins": 8,
+      "pinPitchMm": 6,
+      "pinShape": 4,
+      "pinSizeMm": 4,
+      "mountingType": 8
+    }
+  },
+  "categories": {
+    "capacitor": [
+      { "key": "capacitance", "label": "Capacitance", "direction": "match", "unit": "uF", "weight": 18, "required": true },
+      { "key": "voltageRating", "label": "Voltage Rating", "direction": "gte", "unit": "V", "weight": 12, "required": true },
+      { "key": "dielectric", "label": "Dielectric", "direction": "match", "weight": 10, "required": false },
+      { "key": "tolerance", "label": "Tolerance", "direction": "lte", "unit": "%", "weight": 6, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 8, "required": false }
+    ],
+    "resistor": [
+      { "key": "resistance", "label": "Resistance", "direction": "match", "unit": "Ohm", "weight": 18, "required": true },
+      { "key": "powerRating", "label": "Power Rating", "direction": "gte", "unit": "W", "weight": 12, "required": true },
+      { "key": "tolerance", "label": "Tolerance", "direction": "lte", "unit": "%", "weight": 8, "required": false },
+      { "key": "workingVoltage", "label": "Working Voltage", "direction": "gte", "unit": "V", "weight": 6, "required": false },
+      { "key": "tempCoeff", "label": "Temp Coeff", "direction": "lte", "unit": "ppm/°C", "weight": 6, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 6, "required": false }
+    ],
+    "diode": [
+      { "key": "reverseVoltage", "label": "Reverse Voltage (Vrrm)", "direction": "gte", "unit": "V", "weight": 14, "required": true },
+      { "key": "forwardCurrent", "label": "Forward Current (If)", "direction": "gte", "unit": "mA", "weight": 14, "required": true },
+      { "key": "forwardVoltage", "label": "Forward Voltage (Vf)", "direction": "lte", "unit": "V", "weight": 8, "required": false },
+      { "key": "reverseRecovery", "label": "Reverse Recovery (trr)", "direction": "lte", "unit": "ns", "weight": 8, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 6, "required": false }
+    ],
+    "transistor": [
+      { "key": "channelType", "label": "Channel / Polarity", "direction": "match", "weight": 16, "required": true },
+      { "key": "vdsMax", "label": "Vds Max", "direction": "gte", "unit": "V", "weight": 12, "required": true },
+      { "key": "idMax", "label": "Id Max", "direction": "gte", "unit": "mA", "weight": 12, "required": true },
+      { "key": "rdsOn", "label": "Rds(on)", "direction": "lte", "unit": "Ohm", "weight": 8, "required": false },
+      { "key": "vgsThreshold", "label": "Vgs(th)", "direction": "lte", "unit": "V", "weight": 6, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 6, "required": false }
+    ],
+    "ic": [
+      { "key": "functionType", "label": "Function Type", "direction": "match", "weight": 16, "required": true },
+      { "key": "supplyVoltage", "label": "Supply Voltage", "direction": "range_contains", "unit": "V", "weight": 12, "required": true },
+      { "key": "channels", "label": "Channels / Outputs", "direction": "gte", "weight": 8, "required": false },
+      { "key": "outputCurrent", "label": "Output Current", "direction": "gte", "unit": "mA", "weight": 8, "required": false },
+      { "key": "resolution", "label": "Resolution / Accuracy", "direction": "gte", "weight": 6, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 8, "required": false }
+    ],
+    "mcu": [
+      { "key": "coreArch", "label": "Core Architecture", "direction": "match", "weight": 16, "required": true },
+      { "key": "supplyVoltage", "label": "Supply Voltage", "direction": "range_contains", "unit": "V", "weight": 12, "required": true },
+      { "key": "clockMHz", "label": "Max Clock", "direction": "gte", "unit": "MHz", "weight": 10, "required": false },
+      { "key": "flashKB", "label": "Flash Memory", "direction": "gte", "unit": "KB", "weight": 10, "required": false },
+      { "key": "sramKB", "label": "SRAM", "direction": "gte", "unit": "KB", "weight": 8, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 6, "required": false }
+    ],
+    "module": [
+      { "key": "wirelessProtocol", "label": "Wireless Protocol", "direction": "match", "weight": 16, "required": true },
+      { "key": "supplyVoltage", "label": "Supply Voltage", "direction": "range_contains", "unit": "V", "weight": 12, "required": true },
+      { "key": "flashMB", "label": "Flash Size", "direction": "gte", "unit": "MB", "weight": 10, "required": false },
+      { "key": "antennaType", "label": "Antenna Type", "direction": "match", "weight": 8, "required": false },
+      { "key": "rfPowerDbm", "label": "TX Power", "direction": "gte", "unit": "dBm", "weight": 6, "required": false },
+      { "key": "operatingTemp", "label": "Operating Temp", "direction": "range_contains", "unit": "°C", "weight": 6, "required": false }
+    ]
+  }
+}
